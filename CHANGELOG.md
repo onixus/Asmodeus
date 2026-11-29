@@ -23,6 +23,10 @@
   fidelity `marker` и `telemetry_replay`.
 - Хеш идемпотентности и подпись producer покрывают evidence refs и digest
   producer. Слот не сравнивает revision разных прогонов.
+- `decide()` больше не выставляет validation `PASSED` при fidelity `marker` или
+  `telemetry_replay`: detection `PASSED` при низкой fidelity даёт validation
+  `INCONCLUSIVE` и limitation `low_fidelity_detection_not_validation`.
+  Подтверждённый detection остаётся отдельным от вердикта validation.
 
 ### Добавлено — привязка локальных MITRE-попыток, 2026-11-10
 

@@ -47,6 +47,7 @@ const LIMITATION_CODES: &[&str] = &[
     "procedure_failed",
     "sensor_unhealthy",
     "catalog_digest_mismatch",
+    "low_fidelity_detection_not_validation",
 ];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -1195,6 +1196,12 @@ fn finish(
             dimensions.detection,
             DimensionOutcome::PASSED | DimensionOutcome::FAILED
         );
+    if dimensions.validation == DimensionOutcome::PASSED
+        && claim.fidelity != ObservationFidelity::Behavioral
+    {
+        dimensions.validation = DimensionOutcome::INCONCLUSIVE;
+        push_code(&mut limitations, "low_fidelity_detection_not_validation");
+    }
     dimensions.applicability_reason = if dimensions.applicability == Applicability::NOT_APPLICABLE {
         applicability_reason.clone()
     } else {
@@ -1834,6 +1841,11 @@ mod tests {
         assert_eq!(decision.dimensions.detection, DimensionOutcome::PASSED);
         assert_ne!(decision.dimensions.prevention, DimensionOutcome::PASSED);
         assert_ne!(decision.dimensions.containment, DimensionOutcome::PASSED);
+        assert_ne!(decision.dimensions.validation, DimensionOutcome::PASSED);
+        assert!(decision
+            .limitations
+            .iter()
+            .any(|item| item == "low_fidelity_detection_not_validation"));
         assert!(!decision.behavioral_coverage);
         assert!(decision.mttd.is_numeric());
         assert_eq!(decision.mttd.seconds, Some(10));

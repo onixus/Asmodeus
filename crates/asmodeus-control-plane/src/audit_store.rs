@@ -14,6 +14,7 @@ struct Snapshot {
 }
 
 /// Result of a serialized audit revision attempt.
+#[allow(clippy::large_enum_variant)]
 pub enum RevisionUpdate {
     Store(AuditRecord),
     Keep,

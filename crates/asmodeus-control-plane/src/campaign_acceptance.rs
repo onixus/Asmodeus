@@ -14,6 +14,7 @@ use serde::Serialize;
 pub const PROTECTION_GATE: &str = "NOT_CLAIMED";
 pub const X01_FERRUM_BSDM: &str = "NOT_RUN";
 
+#[allow(clippy::upper_case_acronyms)] // wire values: ACCEPTED, FAILED, INCONCLUSIVE
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 pub enum AcceptanceGate {
     ACCEPTED,
@@ -155,6 +156,7 @@ impl AcceptanceReport {
     }
 }
 
+#[cfg_attr(not(test), allow(dead_code))] // exercised by tests; HTTP path uses acceptance_from_audit
 pub fn campaign_acceptance(
     evidence: &[SlotEvidence],
     trusted_public_key: &[u8],
@@ -257,12 +259,11 @@ fn build_report(
         denominator: corpus.denominator,
         variant_denominator: corpus.procedures.len() * 2,
         scope,
-        attack_release: corpus
-            .attack_version
-            .clone()
-            .is_empty()
-            .then(|| ATTACK_VERSION.to_string())
-            .unwrap_or(corpus.attack_version.clone()),
+        attack_release: if corpus.attack_version.is_empty() {
+            ATTACK_VERSION.to_string()
+        } else {
+            corpus.attack_version.clone()
+        },
         corpus_version: corpus.version.clone(),
         acceptance_gate: if legacy_unconfirmed_runs > 0
             && acceptance_gate == AcceptanceGate::ACCEPTED
@@ -991,7 +992,9 @@ mod tests {
             evidence.observation = Some(ext.observation.clone());
             let supplied = campaign_acceptance(&[evidence], &pk);
             assert!(
-                !supplied.manifest_json().contains("\"prevention\":\"PASSED\""),
+                !supplied
+                    .manifest_json()
+                    .contains("\"prevention\":\"PASSED\""),
                 "{fidelity:?}"
             );
             assert!(!supplied

@@ -162,9 +162,8 @@ pub(crate) async fn submit_validation(
                     expires_at: body.expires_at.clone(),
                 }
             } else {
-                *outcome_slot.lock().unwrap() = Some(AdmitResult::Invalid(
-                    "run has no procedure binding".into(),
-                ));
+                *outcome_slot.lock().unwrap() =
+                    Some(AdmitResult::Invalid("run has no procedure binding".into()));
                 return Ok(RevisionUpdate::Keep);
             };
             let mut claim = claim_from_body(&body, &binding, &tenant);
