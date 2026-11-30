@@ -7,6 +7,19 @@
 
 ## [Unreleased]
 
+### Исправлено — безопасность QUIC, 2026-11-30
+
+- В lockfile: `quinn-proto` 0.11.18 → 0.11.19 (RUSTSEC-2026-0523,
+  RUSTSEC-2026-0524) и `quinn-udp` 0.5.15 → 0.5.16 (RUSTSEC-2026-0538).
+  `quinn-udp` 0.5.16 тянет `socket2` 0.5 и `windows-sys` 0.52; рёбра
+  `errno`, `hyper-util`, `quinn`, `rustix` и `tempfile` переключены на них.
+  Версии этих пакетов не менялись. Исключения в аудит не добавлялись.
+
+### Исправлено — безопасность URL, 2026-11-30
+
+- Обновлён только `url` в lockfile: 2.5.8 → 2.5.9, исправляющий
+  RUSTSEC-2026-0592. Исключения в аудит не добавлялись.
+
 ### Добавлено — доверенная validation evidence и приёмка кампании (S03/S04), 2026-11-11
 
 - `ValidationObservation` schema 1.0: корреляция Blue Team feedback, ревизии
@@ -23,6 +36,10 @@
   fidelity `marker` и `telemetry_replay`.
 - Хеш идемпотентности и подпись producer покрывают evidence refs и digest
   producer. Слот не сравнивает revision разных прогонов.
+- `decide()` больше не выставляет validation `PASSED` при fidelity `marker` или
+  `telemetry_replay`: detection `PASSED` при низкой fidelity даёт validation
+  `INCONCLUSIVE` и limitation `low_fidelity_detection_not_validation`.
+  Подтверждённый detection остаётся отдельным от вердикта validation.
 
 ### Добавлено — привязка локальных MITRE-попыток, 2026-11-10
 

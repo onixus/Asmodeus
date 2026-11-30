@@ -144,8 +144,8 @@ JSON читается без повторного исполнения, но н�
   остаётся `NOT_VERIFIED`. Smoke по-прежнему убивает процесс и проверяет,
   что ID нельзя занять заново.
 
-До закрытия #27 остаются три адаптера (`container-exec`, `shell-execution`,
-`runtime-socket-prerequisite`): они по-прежнему `UNSUPPORTED` и не открывают
-сокеты runtime. Отдельные прогоны на стенде с Ferrum/BSDM не заменяются
+#27 закрыт на локальном срезе. Три адаптера (`container-exec`,
+`shell-execution`, `runtime-socket-prerequisite`) по-прежнему `UNSUPPORTED`
+и не открывают сокеты runtime. Отдельные прогоны на стенде с Ferrum/BSDM не заменяются
 локальным fixture. Доверенная корреляция feedback (S03), отчёт приёмки
 кампании (S04) и интеграционная приёмка X01 остаются отдельными gates.

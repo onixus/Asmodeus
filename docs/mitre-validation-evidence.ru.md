@@ -33,8 +33,10 @@ digest producer: тот же ключ с другим телом — `REPLAY` (4
 aggregate и stage читают одну и ту же trusted revision.
 
 `fidelity=marker` не даёт prevention/containment `PASSED` и не даёт behavioral
-coverage. detection `PASSED` возможен только при telemetry `AVAILABLE` и
-доверенном producer. Нет feedback, telemetry `UNAVAILABLE`/`UNKNOWN`, потеря
+coverage; detection `PASSED` при `marker` или `telemetry_replay` не поднимает
+validation выше `INCONCLUSIVE` (limitation
+`low_fidelity_detection_not_validation`). detection `PASSED` возможен только
+при telemetry `AVAILABLE` и доверенном producer. Нет feedback, telemetry `UNAVAILABLE`/`UNKNOWN`, потеря
 очереди или timeout — это `INCONCLUSIVE` или `NOT_RUN`, не PASS. Подтверждённый
 пропуск при живом сенсоре — detection `FAILED`. MTTD — число только если оба
 timestamp валидны и |observed_at − occurred_at| ≤ 300 с; иначе MTTD =
